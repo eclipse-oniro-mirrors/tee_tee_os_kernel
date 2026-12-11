@@ -16,6 +16,7 @@
 
 void enable_cpu_cnt(void);
 void disable_cpu_cnt(void);
+void enable_el0_arch_timer(void);
 void pmu_init(void);
 
 static inline u64 pmu_read_real_cycle(void)

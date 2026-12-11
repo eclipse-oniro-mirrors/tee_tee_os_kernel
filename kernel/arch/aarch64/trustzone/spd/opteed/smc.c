@@ -20,6 +20,7 @@
 #include <common/errno.h>
 #include <mm/uaccess.h>
 #include <arch/machine/smp.h>
+#include <arch/machine/pmu.h>
 #include <arch/trustzone/smc.h>
 #include <arch/trustzone/tlogger.h>
 
@@ -250,6 +251,10 @@ void handle_yield_smc(unsigned long x0, unsigned long x1, unsigned long x2,
     struct smc_percpu_struct *percpu;
     struct sec_mem_shadow_pending pending;
 
+#ifdef CHCORE_PLAT_P7885
+    /* P7885 BL31 restores the non-secure CNTKCTL_EL1 value on world switch. */
+    enable_el0_arch_timer();
+#endif
     enable_tlogger();
 
     kdebug("%s x: [%lx %lx %lx %lx %lx]\n", __func__, x0, x1, x2, x3, x4);
