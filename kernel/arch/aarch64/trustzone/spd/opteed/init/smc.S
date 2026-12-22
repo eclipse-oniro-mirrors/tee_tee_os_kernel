@@ -19,10 +19,16 @@ BEGIN_FUNC(fast_smc_entry)
 END_FUNC(fast_smc_entry)
 
 BEGIN_FUNC(cpu_on_entry)
+#ifdef CHCORE_PLAT_RK3588
         b       cpu_on_handler  // Should not return
 err:
         wfe
         b       err
+#else
+        ldr     x0, =SMC_ON_DONE
+        mov     x1, #0
+        smc     #0
+#endif
 END_FUNC(cpu_on_entry)
 
 BEGIN_FUNC(cpu_off_entry)
